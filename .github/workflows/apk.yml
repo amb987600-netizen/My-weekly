@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - run: unzip -q '*.zip'
+      - run: unzip -oq 'MyWeek-upgraded.zip'
       - run: gradle -p "$(dirname "$(find . -name settings.gradle.kts | head -1)")" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
