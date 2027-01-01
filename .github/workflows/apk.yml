@@ -12,8 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - run: unzip -q MyWeek-pro.zip
-      - run: gradle -p MyWeek assembleDebug
+      - run: unzip -q '*.zip'
+      - run: gradle -p "$(dirname "$(find . -name settings.gradle.kts | head -1)")" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MyWeek-APK
